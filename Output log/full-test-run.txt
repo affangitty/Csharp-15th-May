@@ -1,0 +1,1285 @@
+Ensure PostgreSQL is running and scripts/functions.sql has been applied for DB-side reports.
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Member Management --
+a) Add member
+b) View all members
+c) Search by phone/email fragment
+d) Update membership type
+e) Deactivate member
+f) Activate member
+Choose: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (19ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      ORDER BY m.full_name
+22222222-2222-2222-2222-222222222201 | Ada Lovelace | 9000000001 | ada@example.com | Basic | Active=True
+22222222-2222-2222-2222-222222222202 | Alan Turing | 9000000002 | alan@example.com | Student | Active=True
+22222222-2222-2222-2222-222222222203 | Grace Hopper | 9000000003 | grace@example.com | Premium | Active=True
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Member Management --
+a) Add member
+b) View all members
+c) Search by phone/email fragment
+d) Update membership type
+e) Deactivate member
+f) Activate member
+Choose: Full name: Phone: Email: Membership type: 0 Basic, 1 Premium, 2 Student
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM members AS m
+          WHERE lower(m.email) = @__normalized_0)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?', @p3='?', @p4='?' (DbType = Boolean), @p5='?' (DbType = Int16), @p6='?'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO members (id, created_at_utc, email, full_name, is_active, membership_type, phone)
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6);
+Created member 98b4f606-05ad-4cb5-8709-76f7629f33c8
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Member Management --
+a) Add member
+b) View all members
+c) Search by phone/email fragment
+d) Update membership type
+e) Deactivate member
+f) Activate member
+Choose: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      ORDER BY m.full_name
+22222222-2222-2222-2222-222222222201 | Ada Lovelace | 9000000001 | ada@example.com | Basic | Active=True
+98b4f606-05ad-4cb5-8709-76f7629f33c8 | Affan | 1234567890 | a@a.com | Premium | Active=True
+22222222-2222-2222-2222-222222222202 | Alan Turing | 9000000002 | alan@example.com | Student | Active=True
+22222222-2222-2222-2222-222222222203 | Grace Hopper | 9000000003 | grace@example.com | Premium | Active=True
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Member Management --
+a) Add member
+b) View all members
+c) Search by phone/email fragment
+d) Update membership type
+e) Deactivate member
+f) Activate member
+Choose: Phone/email fragment: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__term_0_contains='?', @__ToLower_1_contains='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.phone LIKE @__term_0_contains OR lower(m.email) LIKE @__ToLower_1_contains
+      ORDER BY m.full_name
+98b4f606-05ad-4cb5-8709-76f7629f33c8 | Affan | 1234567890 | a@a.com | Premium | Active=True
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Member Management --
+a) Add member
+b) View all members
+c) Search by phone/email fragment
+d) Update membership type
+e) Deactivate member
+f) Activate member
+Choose: Phone/email fragment: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__term_0_contains='?', @__ToLower_1_contains='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.phone LIKE @__term_0_contains OR lower(m.email) LIKE @__ToLower_1_contains
+      ORDER BY m.full_name
+22222222-2222-2222-2222-222222222201 | Ada Lovelace | 9000000001 | ada@example.com | Basic | Active=True
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Member Management --
+a) Add member
+b) View all members
+c) Search by phone/email fragment
+d) Update membership type
+e) Deactivate member
+f) Activate member
+Choose: Member phone or email: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__Trim_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.phone = @__Trim_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE lower(m.email) = @__normalized_0
+      LIMIT 1
+Found: Affan | 1234567890 | a@a.com | Premium | Active=True
+New membership type: 0 Basic, 1 Premium, 2 Student
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__memberId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.id = @__memberId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = Int16)], CommandType='Text', CommandTimeout='30']
+      UPDATE members SET membership_type = @p0
+      WHERE id = @p1;
+Updated membership for Affan.
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Member Management --
+a) Add member
+b) View all members
+c) Search by phone/email fragment
+d) Update membership type
+e) Deactivate member
+f) Activate member
+Choose: Member phone or email: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__Trim_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.phone = @__Trim_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE lower(m.email) = @__normalized_0
+      LIMIT 1
+Found: Affan | 1234567890 | a@a.com | Student | Active=True
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__memberId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.id = @__memberId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (14ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = Boolean)], CommandType='Text', CommandTimeout='30']
+      UPDATE members SET is_active = @p0
+      WHERE id = @p1;
+Deactivated Affan.
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Member Management --
+a) Add member
+b) View all members
+c) Search by phone/email fragment
+d) Update membership type
+e) Deactivate member
+f) Activate member
+Choose: Phone/email fragment: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__term_0_contains='?', @__ToLower_1_contains='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.phone LIKE @__term_0_contains OR lower(m.email) LIKE @__ToLower_1_contains
+      ORDER BY m.full_name
+98b4f606-05ad-4cb5-8709-76f7629f33c8 | Affan | 1234567890 | a@a.com | Student | Active=False
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Member Management --
+a) Add member
+b) View all members
+c) Search by phone/email fragment
+d) Update membership type
+e) Deactivate member
+f) Activate member
+Choose: Member phone or email: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__Trim_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.phone = @__Trim_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE lower(m.email) = @__normalized_0
+      LIMIT 1
+Found: Affan | 1234567890 | a@a.com | Student | Active=False
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__memberId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.id = @__memberId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = Boolean)], CommandType='Text', CommandTimeout='30']
+      UPDATE members SET is_active = @p0
+      WHERE id = @p1;
+Activated Affan.
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Member Management --
+a) Add member
+b) View all members
+c) Search by phone/email fragment
+d) Update membership type
+e) Deactivate member
+f) Activate member
+Choose: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      ORDER BY m.full_name
+22222222-2222-2222-2222-222222222201 | Ada Lovelace | 9000000001 | ada@example.com | Basic | Active=True
+98b4f606-05ad-4cb5-8709-76f7629f33c8 | Affan | 1234567890 | a@a.com | Student | Active=True
+22222222-2222-2222-2222-222222222202 | Alan Turing | 9000000002 | alan@example.com | Student | Active=True
+22222222-2222-2222-2222-222222222203 | Grace Hopper | 9000000003 | grace@example.com | Premium | Active=True
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Book Management --
+a) Add category
+b) List categories
+c) Add book
+d) Add book copy
+e) Search books
+f) View available books (counts)
+g) Update copy status (Available/Borrowed/Damaged/Unavailable)
+Choose: Category name: Description (optional): info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO book_categories (id, description, name)
+      VALUES (@p0, @p1, @p2);
+Created category f52ed83b-7017-42cf-9ed8-5465f7b6c846
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Book Management --
+a) Add category
+b) List categories
+c) Add book
+d) Add book copy
+e) Search books
+f) View available books (counts)
+g) Update copy status (Available/Borrowed/Damaged/Unavailable)
+Choose: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.description, b.name
+      FROM book_categories AS b
+      ORDER BY b.name
+11111111-1111-1111-1111-111111111101 | Fiction | Novels and stories
+11111111-1111-1111-1111-111111111103 | History | Non-fiction history
+11111111-1111-1111-1111-111111111102 | Science | STEM titles
+f52ed83b-7017-42cf-9ed8-5465f7b6c846 | tech | technical
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Book Management --
+a) Add category
+b) List categories
+c) Add book
+d) Add book copy
+e) Search books
+f) View available books (counts)
+g) Update copy status (Available/Borrowed/Damaged/Unavailable)
+Choose: Title: Author: ISBN (optional): Category name: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.description, b.name
+      FROM book_categories AS b
+      WHERE lower(b.name) = @__normalized_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = Guid), @p3='?' (DbType = DateTime), @p4='?', @p5='?'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO books (id, author, category_id, created_at_utc, isbn, title)
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+Created book 47df515d-f49e-4e73-8339-0366168bfb7c
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Book Management --
+a) Add category
+b) List categories
+c) Add book
+d) Add book copy
+e) Search books
+f) View available books (counts)
+g) Update copy status (Available/Borrowed/Damaged/Unavailable)
+Choose: Book title: Author (optional, if several books share this title): Copy code: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.author, b.category_id, b.created_at_utc, b.isbn, b.title, b0.id, b0.description, b0.name
+      FROM books AS b
+      INNER JOIN book_categories AS b0 ON b.category_id = b0.id
+      WHERE lower(b.title) = @__normalized_0
+      ORDER BY b.author
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__copyCode_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM book_copies AS b
+          WHERE b.copy_code = @__copyCode_0)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = Int16)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO book_copies (id, book_id, copy_code, status)
+      VALUES (@p0, @p1, @p2, @p3);
+Created copy book a1 (id 75813ad5-2eb2-43a5-9a89-54f1470b8ada)
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Book Management --
+a) Add category
+b) List categories
+c) Add book
+d) Add book copy
+e) Search books
+f) View available books (counts)
+g) Update copy status (Available/Borrowed/Damaged/Unavailable)
+Choose: Book title: Author (optional, if several books share this title): Copy code: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.author, b.category_id, b.created_at_utc, b.isbn, b.title, b0.id, b0.description, b0.name
+      FROM books AS b
+      INNER JOIN book_categories AS b0 ON b.category_id = b0.id
+      WHERE lower(b.title) = @__normalized_0
+      ORDER BY b.author
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__copyCode_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM book_copies AS b
+          WHERE b.copy_code = @__copyCode_0)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (11ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Guid), @p2='?', @p3='?' (DbType = Int16)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO book_copies (id, book_id, copy_code, status)
+      VALUES (@p0, @p1, @p2, @p3);
+Created copy book a2 (id 13ee6f56-683e-41b7-9696-c26a257fadf3)
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Book Management --
+a) Add category
+b) List categories
+c) Add book
+d) Add book copy
+e) Search books
+f) View available books (counts)
+g) Update copy status (Available/Borrowed/Damaged/Unavailable)
+Choose: Title contains (optional): Author contains (optional): Category name contains (optional): info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__Format_1='?', @__Format_2='?', @__Format_3='?'], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.author, b.category_id, b.created_at_utc, b.isbn, b.title, b0.id, b0.description, b0.name
+      FROM books AS b
+      INNER JOIN book_categories AS b0 ON b.category_id = b0.id
+      WHERE b.title ILIKE @__Format_1 ESCAPE '' AND b.author ILIKE @__Format_2 ESCAPE '' AND b0.name ILIKE @__Format_3 ESCAPE ''
+      ORDER BY b.title
+47df515d-f49e-4e73-8339-0366168bfb7c | book a | abc | tech
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Book Management --
+a) Add category
+b) List categories
+c) Add book
+d) Add book copy
+e) Search books
+f) View available books (counts)
+g) Update copy status (Available/Borrowed/Damaged/Unavailable)
+Choose: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.author, b.category_id, b.created_at_utc, b.isbn, b.title, (
+          SELECT count(*)::int
+          FROM book_copies AS b0
+          WHERE b.id = b0.book_id AND b0.status = 0) AS "Available"
+      FROM books AS b
+      ORDER BY b.title
+47df515d-f49e-4e73-8339-0366168bfb7c | book a | available copies: 2
+33333333-3333-3333-3333-333333333302 | Sapiens | available copies: 1
+33333333-3333-3333-3333-333333333301 | The Left Hand of Darkness | available copies: 2
+33333333-3333-3333-3333-333333333303 | The Selfish Gene | available copies: 0
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Book Management --
+a) Add category
+b) List categories
+c) Add book
+d) Add book copy
+e) Search books
+f) View available books (counts)
+g) Update copy status (Available/Borrowed/Damaged/Unavailable)
+Choose: Copy code: Status: 0 Available, 1 Borrowed, 2 Damaged, 3 Unavailable
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__ToLowerInvariant_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.book_id, b.copy_code, b.status, b0.id, b0.author, b0.category_id, b0.created_at_utc, b0.isbn, b0.title
+      FROM book_copies AS b
+      INNER JOIN books AS b0 ON b.book_id = b0.id
+      WHERE lower(b.copy_code) = @__ToLowerInvariant_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@__copyId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM borrowings AS b
+          WHERE b.book_copy_id = @__copyId_0 AND b.status = 0)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = Int16)], CommandType='Text', CommandTimeout='30']
+      UPDATE book_copies SET status = @p0
+      WHERE id = @p1;
+Updated.
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: Member phone or email: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__Trim_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.phone = @__Trim_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE lower(m.email) = @__normalized_0
+      LIMIT 1
+Found: Affan | 1234567890 | a@a.com | Student | Active=True
+Copy code: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__ToLowerInvariant_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.book_id, b.copy_code, b.status, b0.id, b0.author, b0.category_id, b0.created_at_utc, b0.isbn, b0.title
+      FROM book_copies AS b
+      INNER JOIN books AS b0 ON b.book_id = b0.id
+      WHERE lower(b.copy_code) = @__ToLowerInvariant_0
+      LIMIT 1
+Copy: book a2 — book a by abc (Available)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__memberId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.id = @__memberId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__memberId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(f.amount - f.amount_paid), 0.0)
+      FROM fines AS f
+      WHERE f.member_id = @__memberId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__memberId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM borrowings AS b
+      WHERE b.member_id = @__memberId_0 AND b.status = 0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__copyId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.book_id, b.copy_code, b.status, b0.id, b0.author, b0.category_id, b0.created_at_utc, b0.isbn, b0.title
+      FROM book_copies AS b
+      INNER JOIN books AS b0 ON b.book_id = b0.id
+      WHERE b.id = @__copyId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__memberId_0='?' (DbType = Guid), @__bookId_1='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM borrowings AS b
+          WHERE b.member_id = @__memberId_0 AND b.book_id = @__bookId_1 AND b.status = 0)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__copyId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.book_id, b.copy_code, b.status
+      FROM book_copies AS b
+      WHERE b.id = @__copyId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = Int16), @p2='?' (DbType = Guid), @p3='?' (DbType = Guid), @p4='?' (DbType = Guid), @p5='?' (DbType = DateTime), @p6='?' (DbType = DateTime), @p7='?' (DbType = Guid), @p8='?' (DbType = DateTime), @p9='?' (DbType = Int16)], CommandType='Text', CommandTimeout='30']
+      UPDATE book_copies SET status = @p0
+      WHERE id = @p1;
+      INSERT INTO borrowings (id, book_copy_id, book_id, checkout_utc, due_utc, member_id, returned_utc, status)
+      VALUES (@p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9);
+Borrowed. BorrowingId=b7d3cafb-c786-4db0-944c-12444ffc241e, due 2026-05-25 11:20:06Z (UTC). Max days enforced via membership rules.
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: Member phone or email: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__Trim_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.phone = @__Trim_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE lower(m.email) = @__normalized_0
+      LIMIT 1
+Found: Affan | 1234567890 | a@a.com | Student | Active=True
+Copy code: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__ToLowerInvariant_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.book_id, b.copy_code, b.status, b0.id, b0.author, b0.category_id, b0.created_at_utc, b0.isbn, b0.title
+      FROM book_copies AS b
+      INNER JOIN books AS b0 ON b.book_id = b0.id
+      WHERE lower(b.copy_code) = @__ToLowerInvariant_0
+      LIMIT 1
+Validation: No copy found with code 'book a3'.
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: Borrowing id or copy code: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.book_copy_id, b.book_id, b.checkout_utc, b.due_utc, b.member_id, b.returned_utc, b.status, b1.id, b1.author, b1.category_id, b1.created_at_utc, b1.isbn, b1.title, b0.id, b0.book_id, b0.copy_code, b0.status, m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM borrowings AS b
+      INNER JOIN book_copies AS b0 ON b.book_copy_id = b0.id
+      INNER JOIN books AS b1 ON b.book_id = b1.id
+      INNER JOIN members AS m ON b.member_id = m.id
+      WHERE b.status = 0 AND lower(b0.copy_code) = @__normalized_0
+      LIMIT 1
+Returning: book a | copy book a2 | member Affan | due 2026-05-25 11:20:06Z
+Return time UTC (just press Enter for current time): info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__borrowingId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.book_copy_id, b.book_id, b.checkout_utc, b.due_utc, b.member_id, b.returned_utc, b.status, b0.id, b0.book_id, b0.copy_code, b0.status
+      FROM borrowings AS b
+      INNER JOIN book_copies AS b0 ON b.book_copy_id = b0.id
+      WHERE b.id = @__borrowingId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__copyId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.book_id, b.copy_code, b.status
+      FROM book_copies AS b
+      WHERE b.id = @__copyId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = Int16), @p4='?' (DbType = Guid), @p2='?' (DbType = DateTime), @p3='?' (DbType = Int16), @p5='?' (DbType = Guid), @p6='?' (DbType = Decimal), @p7='?' (DbType = Decimal), @p8='?' (DbType = Guid), @p9='?' (DbType = DateTime), @p10='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      UPDATE book_copies SET status = @p0
+      WHERE id = @p1;
+      UPDATE borrowings SET returned_utc = @p2, status = @p3
+      WHERE id = @p4;
+      INSERT INTO fines (id, amount, amount_paid, borrowing_id, created_at_utc, member_id)
+      VALUES (@p5, @p6, @p7, @p8, @p9, @p10);
+Returned at 2026-05-27 11:22:00Z. Status=Returned.
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Fine Management --
+a) View pending fines
+b) Pay fine
+c) Fine payment history
+d) Compare unpaid total: app vs DB function calculate_member_fine
+Choose: Member phone or email: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__Trim_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.phone = @__Trim_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE lower(m.email) = @__normalized_0
+      LIMIT 1
+Found: Affan | 1234567890 | a@a.com | Student | Active=True
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__memberId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT f.id, f.amount, f.amount_paid, f.borrowing_id, f.created_at_utc, f.member_id
+      FROM fines AS f
+      WHERE f.member_id = @__memberId_0 AND f.amount > f.amount_paid
+      ORDER BY f.created_at_utc
+c2d9ab70-5824-43eb-9483-4265fd713306 | borrowing b7d3cafb-c786-4db0-944c-12444ffc241e | amount ₹20.00 | paid ₹0.00 | balance ₹20.00
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Fine Management --
+a) View pending fines
+b) Pay fine
+c) Fine payment history
+d) Compare unpaid total: app vs DB function calculate_member_fine
+Choose: Member phone or email: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__Trim_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.phone = @__Trim_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE lower(m.email) = @__normalized_0
+      LIMIT 1
+Found: Affan | 1234567890 | a@a.com | Student | Active=True
+Payment amount ₹: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__memberId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(f.amount - f.amount_paid), 0.0)
+      FROM fines AS f
+      WHERE f.member_id = @__memberId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__memberId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT f.id, f.amount, f.amount_paid, f.borrowing_id, f.created_at_utc, f.member_id
+      FROM fines AS f
+      WHERE f.member_id = @__memberId_0 AND f.amount > f.amount_paid
+      ORDER BY f.created_at_utc
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (14ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Decimal), @p2='?' (DbType = Guid), @p3='?' (DbType = Guid), @p4='?' (DbType = DateTime), @p6='?' (DbType = Guid), @p5='?' (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO fine_payments (id, amount, fine_id, member_id, paid_at_utc)
+      VALUES (@p0, @p1, @p2, @p3, @p4);
+      UPDATE fines SET amount_paid = @p5
+      WHERE id = @p6;
+Payment recorded.
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Fine Management --
+a) View pending fines
+b) Pay fine
+c) Fine payment history
+d) Compare unpaid total: app vs DB function calculate_member_fine
+Choose: Member phone or email: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__Trim_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.phone = @__Trim_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE lower(m.email) = @__normalized_0
+      LIMIT 1
+Found: Affan | 1234567890 | a@a.com | Student | Active=True
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__memberId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT f.id, f.amount, f.fine_id, f.member_id, f.paid_at_utc
+      FROM fine_payments AS f
+      WHERE f.member_id = @__memberId_0
+      ORDER BY f.paid_at_utc DESC
+2026-05-15 11:21:46Z | fine c2d9ab70-5824-43eb-9483-4265fd713306 | ₹15.00
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Fine Management --
+a) View pending fines
+b) Pay fine
+c) Fine payment history
+d) Compare unpaid total: app vs DB function calculate_member_fine
+Choose: Member phone or email: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__Trim_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.phone = @__Trim_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE lower(m.email) = @__normalized_0
+      LIMIT 1
+Found: Affan | 1234567890 | a@a.com | Student | Active=True
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__memberId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(f.amount - f.amount_paid), 0.0)
+      FROM fines AS f
+      WHERE f.member_id = @__memberId_0
+App sum: ₹5.00
+DB function: ₹5.00
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Reports --
+1) Books currently borrowed
+2) Overdue books
+3) Members with pending fines
+4) Most borrowed books
+5) Available books by category (DB function)
+6) Member borrowing history
+7) Member borrowing summary (DB function)
+Choose: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, m.full_name, b0.title, b1.copy_code, b.due_utc
+      FROM borrowings AS b
+      INNER JOIN members AS m ON b.member_id = m.id
+      INNER JOIN books AS b0 ON b.book_id = b0.id
+      INNER JOIN book_copies AS b1 ON b.book_copy_id = b1.id
+      WHERE b.status = 0
+      ORDER BY b.due_utc
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Book Management --
+a) Add category
+b) List categories
+c) Add book
+d) Add book copy
+e) Search books
+f) View available books (counts)
+g) Update copy status (Available/Borrowed/Damaged/Unavailable)
+Choose: Copy code: Status: 0 Available, 1 Borrowed, 2 Damaged, 3 Unavailable
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__ToLowerInvariant_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.book_id, b.copy_code, b.status, b0.id, b0.author, b0.category_id, b0.created_at_utc, b0.isbn, b0.title
+      FROM book_copies AS b
+      INNER JOIN books AS b0 ON b.book_id = b0.id
+      WHERE lower(b.copy_code) = @__ToLowerInvariant_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__copyId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM borrowings AS b
+          WHERE b.book_copy_id = @__copyId_0 AND b.status = 0)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = Int16)], CommandType='Text', CommandTimeout='30']
+      UPDATE book_copies SET status = @p0
+      WHERE id = @p1;
+Updated.
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: Member phone or email: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__Trim_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.phone = @__Trim_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE lower(m.email) = @__normalized_0
+      LIMIT 1
+Found: Affan | 1234567890 | a@a.com | Student | Active=True
+Copy code: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__ToLowerInvariant_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.book_id, b.copy_code, b.status, b0.id, b0.author, b0.category_id, b0.created_at_utc, b0.isbn, b0.title
+      FROM book_copies AS b
+      INNER JOIN books AS b0 ON b.book_id = b0.id
+      WHERE lower(b.copy_code) = @__ToLowerInvariant_0
+      LIMIT 1
+Copy: book a1 — book a by abc (Available)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__memberId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.id = @__memberId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__memberId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(f.amount - f.amount_paid), 0.0)
+      FROM fines AS f
+      WHERE f.member_id = @__memberId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__memberId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM borrowings AS b
+      WHERE b.member_id = @__memberId_0 AND b.status = 0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__copyId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.book_id, b.copy_code, b.status, b0.id, b0.author, b0.category_id, b0.created_at_utc, b0.isbn, b0.title
+      FROM book_copies AS b
+      INNER JOIN books AS b0 ON b.book_id = b0.id
+      WHERE b.id = @__copyId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__memberId_0='?' (DbType = Guid), @__bookId_1='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM borrowings AS b
+          WHERE b.member_id = @__memberId_0 AND b.book_id = @__bookId_1 AND b.status = 0)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__copyId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.book_id, b.copy_code, b.status
+      FROM book_copies AS b
+      WHERE b.id = @__copyId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = Int16), @p2='?' (DbType = Guid), @p3='?' (DbType = Guid), @p4='?' (DbType = Guid), @p5='?' (DbType = DateTime), @p6='?' (DbType = DateTime), @p7='?' (DbType = Guid), @p8='?' (DbType = DateTime), @p9='?' (DbType = Int16)], CommandType='Text', CommandTimeout='30']
+      UPDATE book_copies SET status = @p0
+      WHERE id = @p1;
+      INSERT INTO borrowings (id, book_copy_id, book_id, checkout_utc, due_utc, member_id, returned_utc, status)
+      VALUES (@p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9);
+Borrowed. BorrowingId=6be7dee9-9dfa-4ccd-8025-3421394a848a, due 2026-05-25 11:23:20Z (UTC). Max days enforced via membership rules.
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Reports --
+1) Books currently borrowed
+2) Overdue books
+3) Members with pending fines
+4) Most borrowed books
+5) Available books by category (DB function)
+6) Member borrowing history
+7) Member borrowing summary (DB function)
+Choose: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, m.full_name, b0.title, b1.copy_code, b.due_utc
+      FROM borrowings AS b
+      INNER JOIN members AS m ON b.member_id = m.id
+      INNER JOIN books AS b0 ON b.book_id = b0.id
+      INNER JOIN book_copies AS b1 ON b.book_copy_id = b1.id
+      WHERE b.status = 0
+      ORDER BY b.due_utc
+6be7dee9-9dfa-4ccd-8025-3421394a848a | Affan | book a | book a1 | due 2026-05-25 11:23:20Z
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Reports --
+1) Books currently borrowed
+2) Overdue books
+3) Members with pending fines
+4) Most borrowed books
+5) Available books by category (DB function)
+6) Member borrowing history
+7) Member borrowing summary (DB function)
+Choose: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (12ms) [Parameters=[@__now_0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT b.id AS "Id", m.full_name AS "MemberName", b0.title AS "BookTitle", b.due_utc AS "DueUtc"
+      FROM borrowings AS b
+      INNER JOIN members AS m ON b.member_id = m.id
+      INNER JOIN books AS b0 ON b.book_id = b0.id
+      WHERE b.status = 0 AND b.due_utc < @__now_0
+      ORDER BY b.due_utc
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Reports --
+1) Books currently borrowed
+2) Overdue books
+3) Members with pending fines
+4) Most borrowed books
+5) Available books by category (DB function)
+6) Member borrowing history
+7) Member borrowing summary (DB function)
+Choose: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (11ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.full_name, (
+          SELECT COALESCE(sum(f1.amount - f1.amount_paid), 0.0)
+          FROM fines AS f1
+          WHERE m.id = f1.member_id)
+      FROM members AS m
+      WHERE EXISTS (
+          SELECT 1
+          FROM fines AS f
+          WHERE m.id = f.member_id AND f.amount > f.amount_paid)
+      ORDER BY (
+          SELECT COALESCE(sum(f0.amount - f0.amount_paid), 0.0)
+          FROM fines AS f0
+          WHERE m.id = f0.member_id) DESC
+98b4f606-05ad-4cb5-8709-76f7629f33c8 | Affan | unpaid ₹5.00
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Reports --
+1) Books currently borrowed
+2) Overdue books
+3) Members with pending fines
+4) Most borrowed books
+5) Available books by category (DB function)
+6) Member borrowing history
+7) Member borrowing summary (DB function)
+Choose: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT b.book_id AS "BookId", count(*)::int AS "TimesBorrowed"
+      FROM borrowings AS b
+      GROUP BY b.book_id
+      ORDER BY count(*)::int DESC
+      LIMIT @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (49ms) [Parameters=[@__ids_0='?' (DbType = Object)], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.author, b.category_id, b.created_at_utc, b.isbn, b.title
+      FROM books AS b
+      WHERE b.id = ANY (@__ids_0)
+47df515d-f49e-4e73-8339-0366168bfb7c | book a | abc | borrow events: 2
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Reports --
+1) Books currently borrowed
+2) Overdue books
+3) Members with pending fines
+4) Most borrowed books
+5) Available books by category (DB function)
+6) Member borrowing history
+7) Member borrowing summary (DB function)
+Choose: Category name: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b.description, b.name
+      FROM book_categories AS b
+      WHERE lower(b.name) = @__normalized_0
+      LIMIT 1
+47df515d-f49e-4e73-8339-0366168bfb7c | book a | abc | available copies: 1
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Reports --
+1) Books currently borrowed
+2) Overdue books
+3) Members with pending fines
+4) Most borrowed books
+5) Available books by category (DB function)
+6) Member borrowing history
+7) Member borrowing summary (DB function)
+Choose: Member phone or email: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__Trim_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.phone = @__Trim_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE lower(m.email) = @__normalized_0
+      LIMIT 1
+Found: Affan | 1234567890 | a@a.com | Student | Active=True
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__memberId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT b.id, b0.title, b1.copy_code, b.checkout_utc, b.due_utc, b.returned_utc, CASE
+          WHEN b.status = 0 THEN 'Active'
+          ELSE 'Returned'
+      END
+      FROM borrowings AS b
+      INNER JOIN books AS b0 ON b.book_id = b0.id
+      INNER JOIN book_copies AS b1 ON b.book_copy_id = b1.id
+      WHERE b.member_id = @__memberId_0
+      ORDER BY b.checkout_utc DESC
+6be7dee9-9dfa-4ccd-8025-3421394a848a | book a | book a1 | Active | out 2026-05-15 11:23:20Z | due 2026-05-25 11:23:20Z | ret 
+b7d3cafb-c786-4db0-944c-12444ffc241e | book a | book a2 | Returned | out 2026-05-15 11:20:06Z | due 2026-05-25 11:20:06Z | ret 2026-05-27 11:22:00Z
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Reports --
+1) Books currently borrowed
+2) Overdue books
+3) Members with pending fines
+4) Most borrowed books
+5) Available books by category (DB function)
+6) Member borrowing history
+7) Member borrowing summary (DB function)
+Choose: Member phone or email: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__Trim_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.phone = @__Trim_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE lower(m.email) = @__normalized_0
+      LIMIT 1
+Found: Affan | 1234567890 | a@a.com | Student | Active=True
+Active=1, Returned=1, Unpaid fine ₹5.00
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Fine Management --
+a) View pending fines
+b) Pay fine
+c) Fine payment history
+d) Compare unpaid total: app vs DB function calculate_member_fine
+Choose: Member phone or email: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__Trim_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.phone = @__Trim_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE lower(m.email) = @__normalized_0
+      LIMIT 1
+Found: Affan | 1234567890 | a@a.com | Student | Active=True
+Payment amount ₹: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__memberId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(f.amount - f.amount_paid), 0.0)
+      FROM fines AS f
+      WHERE f.member_id = @__memberId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__memberId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT f.id, f.amount, f.amount_paid, f.borrowing_id, f.created_at_utc, f.member_id
+      FROM fines AS f
+      WHERE f.member_id = @__memberId_0 AND f.amount > f.amount_paid
+      ORDER BY f.created_at_utc
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Decimal), @p2='?' (DbType = Guid), @p3='?' (DbType = Guid), @p4='?' (DbType = DateTime), @p6='?' (DbType = Guid), @p5='?' (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO fine_payments (id, amount, fine_id, member_id, paid_at_utc)
+      VALUES (@p0, @p1, @p2, @p3, @p4);
+      UPDATE fines SET amount_paid = @p5
+      WHERE id = @p6;
+Payment recorded.
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Fine Management --
+a) View pending fines
+b) Pay fine
+c) Fine payment history
+d) Compare unpaid total: app vs DB function calculate_member_fine
+Choose: Member phone or email: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__Trim_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.phone = @__Trim_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE lower(m.email) = @__normalized_0
+      LIMIT 1
+Found: Affan | 1234567890 | a@a.com | Student | Active=True
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__memberId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT f.id, f.amount, f.amount_paid, f.borrowing_id, f.created_at_utc, f.member_id
+      FROM fines AS f
+      WHERE f.member_id = @__memberId_0 AND f.amount > f.amount_paid
+      ORDER BY f.created_at_utc
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: -- Reports --
+1) Books currently borrowed
+2) Overdue books
+3) Members with pending fines
+4) Most borrowed books
+5) Available books by category (DB function)
+6) Member borrowing history
+7) Member borrowing summary (DB function)
+Choose: Member phone or email: info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__Trim_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE m.phone = @__Trim_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__normalized_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT m.id, m.created_at_utc, m.email, m.full_name, m.is_active, m.membership_type, m.phone
+      FROM members AS m
+      WHERE lower(m.email) = @__normalized_0
+      LIMIT 1
+Found: Affan | 1234567890 | a@a.com | Student | Active=True
+Active=1, Returned=1, Unpaid fine ₹0.00
+
+=== Community Library ===
+1. Member Management
+2. Book Management
+3. Borrow Book
+4. Return Book
+5. Fine Management
+6. Reports
+7. Exit
+Choose: 
